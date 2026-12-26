@@ -47,7 +47,7 @@
     <ol id="steps" class="max-dt:justify-end flex min-w-0 flex-1 items-center gap-[0.8rem] text-[1.3rem] font-medium dt:gap-[1.2rem] dt:text-[max(1.32rem,12px)]"></ol>
     <button type="button" data-mode-button class="btn" aria-label="Switch to light mode"><svg class="moon ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200Z"/></svg><svg class="sun ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
     <button id="share" class="btn" aria-label="Share" title="Share"><svg class="ico"><use href="#i-share"/></svg></button>
-    <button id="export" class="h-[4.4rem] shrink-0 rounded-[0.9rem] bg-brand text-white px-[1.6rem] font-display font-medium shadow-[inset_0_1px_0_rgba(255,255,255,.25)] transition-colors hover:bg-[#5e5cff] dt:h-[3.93rem]" aria-label="Download"><svg class="ico hidden max-[439px]:block" aria-hidden="true"><use href="#i-save"/></svg><span class="max-[439px]:hidden">Download</span></button>
+    <button id="export" class="h-[4.4rem] shrink-0 rounded-[0.9rem] bg-hi text-on px-[1.6rem] font-display font-medium transition-colors hover:bg-hi/80 dt:h-[3.93rem]" aria-label="Download"><svg class="ico hidden max-[439px]:block" aria-hidden="true"><use href="#i-save"/></svg><span class="max-[439px]:hidden">Download</span></button>
   </div>
 
   <!-- Menu -->
@@ -62,8 +62,8 @@
     <div class="min-h-0 flex-1 overflow-y-auto px-[1.6rem] pb-[1.6rem] dt:px-[2.4rem] dt:pb-[2.4rem] [scrollbar-color:rgb(var(--ctl-hi))_transparent] [scrollbar-width:thin]">
       <div id="pane-tiles" class="grid auto-rows-max grid-cols-3 gap-[1rem] sm:grid-cols-5 dt:grid-cols-3 dt:gap-[1rem]"></div>
       <div id="pane-caption" hidden>
-        <div class="relative rounded-[1.2rem] border border-line bg-card focus-within:border-focus">
-          <textarea id="caption" maxlength="90" rows="3" aria-label="Caption" placeholder="Write something, or leave it empty" class="block w-full resize-none bg-transparent px-[1.6rem] pb-[3.6rem] pt-[1.4rem] text-[1.6rem] leading-[2.5rem] caret-focus outline-none placeholder:text-mute focus-visible:outline-none">Strike a pose. Keep the strip.</textarea>
+        <div class="relative rounded-[1.2rem] border border-line bg-card focus-within:border-hi">
+          <textarea id="caption" maxlength="90" rows="3" aria-label="Caption" placeholder="Write something, or leave it empty" class="block w-full resize-none bg-transparent px-[1.6rem] pb-[3.6rem] pt-[1.4rem] text-[1.6rem] leading-[2.5rem] caret-hi outline-none placeholder:text-mute focus-visible:outline-none">Strike a pose. Keep the strip.</textarea>
           <span id="count" class="absolute bottom-[1rem] left-[1.6rem] text-[1.2rem] text-mute"></span>
           <button id="clear" class="absolute bottom-0 right-0 h-[4.4rem] px-[1.4rem] text-[1.3rem] font-medium text-soft transition-colors hover:text-hi dt:h-[3.6rem]">Clear</button>
         </div>
@@ -100,7 +100,7 @@
           <svg class="pointer-events-none absolute right-[1.3rem] h-[1.4rem] w-[1.4rem] text-mute"><use href="#i-down"/></svg>
         </label>
         <button id="second" class="h-[4.8rem] shrink-0 whitespace-nowrap rounded-full bg-btn px-[2rem] text-[1.5rem] font-medium text-soft transition-colors hover:bg-ctl hover:text-hi dt:h-[4.6rem] dt:text-[max(1.4rem,12px)]"></button>
-        <button id="main" class="flex h-[4.8rem] shrink-0 items-center gap-[0.8rem] whitespace-nowrap rounded-full bg-brand text-white px-[2.2rem] text-[1.5rem] max-[359px]:px-[1.5rem] font-display font-medium shadow-[inset_0_1px_0_rgba(255,255,255,.25)] transition-colors hover:bg-[#5e5cff] dt:h-[4.6rem] dt:text-[max(1.4rem,12px)]"><svg class="ico"><use id="main-i" href="#i-cam"/></svg><span id="main-t"></span></button>
+        <button id="main" class="flex h-[4.8rem] shrink-0 items-center gap-[0.8rem] whitespace-nowrap rounded-full bg-hi text-on px-[2.2rem] text-[1.5rem] max-[359px]:px-[1.5rem] font-display font-medium transition-colors hover:bg-hi/80 dt:h-[4.6rem] dt:text-[max(1.4rem,12px)]"><svg class="ico"><use id="main-i" href="#i-cam"/></svg><span id="main-t"></span></button>
       </div>
     </div>
     <div id="bar-box" class="h-[0.4rem] shrink-0 bg-card" aria-hidden="true"><div id="bar" class="h-full w-0 bg-gradient-to-r from-[#985cbe] to-[#c587ee]"></div></div>
