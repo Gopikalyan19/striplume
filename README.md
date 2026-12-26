@@ -1,52 +1,72 @@
 # Striplume
 
-An online photobooth. Visitors pick a template, take photos with their camera and download a photo strip.
-Everything runs in the browser: photos are never uploaded or stored.
-
-| Page | File | What it is |
-| --- | --- | --- |
-| Home | `index.html` | Landing page with questions, gallery and contact form |
-| Studio | `studio.html` | The photobooth. `studio.html#Wedding` opens with that template chosen |
-
-## Folders
+A photobooth that lives in the browser. Strike a pose, keep the strip.
 
 ```
-index.html, studio.html    The two pages
-assets/
-  css/                     Built styles. Do not edit, see "Changing styles"
-  js/                      home.js and studio.js
-  images/home/             Photos and sample strips on the home page
-  images/studio/           The character shown before the camera starts
-  fonts/                   Web fonts
-  logo/                    Logo in black and white, and the browser tab icon
-src/
-  css/                     Style sources (Tailwind CSS)
-  tailwind.*.config.js     Colours, fonts and screen sizes
+┌─────────────┐
+│             │
+│     01      │   Look       Pick a template, or mix your own
+│             │
+├─────────────┤
+│             │
+│     02      │   Photos     Use the camera, or add your own pictures
+│             │
+├─────────────┤
+│             │
+│     03      │   Download   Save the finished strip
+│             │
+├─────────────┤
+│  Striplume  │
+└─────────────┘
 ```
 
-## Running it
+No account. No uploads. Photos never leave the device.
 
-Open `index.html` in a browser. Keep the `assets` folder next to the pages.
+## In the booth
 
-## Changing things
+| Templates | Layouts | Filters | Vibes | Frames | Caption ideas |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 12 | 16 | 23 | 9 | 8 | 80 |
 
-- **Text:** edit `index.html` or `studio.html`.
-- **Photos:** replace a file in `assets/images/home`, keeping its name.
-- **Templates, layouts, filters and caption ideas:** edit the lists near the top of `assets/js/studio.js` (`TYPES`, `LAYOUTS`, `FILTERS`, `IDEAS`).
+## Run
 
-### Changing styles
+Open `index.html` in a browser. There is nothing to install.
 
-Needs [Node.js](https://nodejs.org). Run `npm install` once, then:
+To open the booth with a template already chosen, add its name to the address: `studio.html#Wedding`.
 
-- `npm run build` after changing anything in `src`, or after using a new Tailwind class in a page or script.
-- `npm run watch:home` or `npm run watch:studio` to rebuild while you work.
+## Structure
 
-## Publishing
+```
+index.html        Home page
+studio.html       Photobooth
+assets/           Everything the pages load: styles, scripts, images, fonts, logo
+src/              Tailwind CSS sources and settings
+```
 
-Upload `index.html`, `studio.html` and `assets`. The other files are not needed online.
+## Edit
 
-- The site must use **https**, or browsers will block the camera.
-- The contact form needs an address to send to: set `data-endpoint` on the form in `index.html`.
-- Replace the Instagram, Behance and TikTok links in `index.html` with your own.
+| To change | Go to |
+| --- | --- |
+| Text | `index.html`, `studio.html` |
+| Home page photos | `assets/images/home`, keeping the file names |
+| Templates, layouts, filters, captions | `TYPES`, `LAYOUTS`, `FILTERS` and `IDEAS` in `assets/js/studio.js` |
+| Styles | `src`, then rebuild |
 
-See [CREDITS.md](CREDITS.md) for photo and font sources.
+Rebuilding styles needs [Node.js](https://nodejs.org). Files in `assets/css` are generated, so do not edit them by hand.
+
+```
+npm install
+npm run build
+```
+
+## Publish
+
+Upload `index.html`, `studio.html` and `assets` to any static host.
+
+1. Serve the site over https. Browsers block the camera without it.
+2. Set `data-endpoint` on the form in `index.html` to receive messages.
+3. Replace the social links in `index.html` with your own.
+
+## Credits
+
+Photo and font sources are listed in [CREDITS.md](CREDITS.md).
