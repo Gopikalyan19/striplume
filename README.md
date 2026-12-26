@@ -4,7 +4,7 @@
 
 A photobooth that lives in the browser. The strip above was made with it.
 
-No account. No uploads. Photos never leave the device.
+No account. No uploads. Photos never leave the device. Light and dark mode on every page.
 
 | 01 Look | 02 Photos | 03 Download |
 | :--- | :--- | :--- |

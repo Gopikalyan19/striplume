@@ -9,20 +9,24 @@
 @tailwind components;
 @tailwind utilities;
 @layer base{
+  /* Colours of each mode, as red green blue. "hi" is the strongest colour and "on" is text on top of it. */
+  :root{--page:10 12 11;--panel:19 20 21;--panel-end:18 19 24;--btn:26 27 27;--card:30 31 32;--line:35 36 37;--edge:26 27 28;--hover:38 39 40;--ctl:42 43 44;--ctl-hi:56 57 58;--fg:242 242 242;--soft:184 184 184;--dim:154 154 154;--mute:133 133 133;--off:60 60 60;--hi:255 255 255;--on:0 0 0;--focus:143 141 255;--done:35 68 47;--done-fg:127 227 155;--over:rgb(0 0 0/.58);--shade:rgb(0 0 0/.6);color-scheme:dark}
+  :root[data-mode=light]{--page:255 255 255;--panel:247 247 247;--panel-end:244 244 245;--btn:234 234 234;--card:235 235 235;--line:222 222 222;--edge:230 230 230;--hover:224 224 224;--ctl:218 218 218;--ctl-hi:192 192 192;--fg:21 22 19;--soft:74 75 73;--dim:92 93 91;--mute:102 103 101;--off:178 178 178;--hi:21 22 19;--on:255 255 255;--focus:74 72 246;--done:214 240 222;--done-fg:26 100 50;--over:rgb(255 255 255/.88);--shade:rgb(0 0 0/.18);color-scheme:light}
   /* 1rem = 10px on phones. On desktop the interface scales from its 1440x900 design size. */
-  html{font-size:62.5%;color-scheme:dark}
+  html{font-size:62.5%}
   @media (min-width:1100px){html{font-size:clamp(8.4px,min(100vw/144,100vh/90),16px)}}
-  :focus-visible{outline:2px solid #8f8dff;outline-offset:2px}
+  :focus-visible{outline:2px solid rgb(var(--focus));outline-offset:2px}
   select{appearance:none;background:transparent;cursor:pointer}
-  option{background:#1e1f20;color:#f2f2f2}
+  option{background:rgb(var(--card));color:rgb(var(--fg))}
   svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   [hidden]{display:none!important}
+  [data-mode=light] .sun,[data-mode=dark] .moon{display:none} /* the button shows the mode you would switch to */
 }
 @layer components{
-  .logo{@apply flex items-center gap-[0.8rem] font-display font-medium text-white transition-opacity hover:opacity-75}
-  .chip{@apply shrink-0 whitespace-nowrap text-[1.4rem] font-medium text-[#c4c4c4] transition-colors hover:text-white aria-pressed:bg-white aria-pressed:text-black dt:text-[max(1.35rem,12px)]}
+  .logo{@apply flex items-center gap-[0.8rem] font-display font-medium text-hi transition-opacity hover:opacity-75}
+  .chip{@apply shrink-0 whitespace-nowrap text-[1.4rem] font-medium text-soft transition-colors hover:text-hi aria-pressed:bg-hi aria-pressed:text-on dt:text-[max(1.35rem,12px)]}
   .ico{@apply h-[1.8rem] w-[1.8rem] shrink-0}
-  .btn{@apply grid h-[4.4rem] w-[4.4rem] shrink-0 place-items-center rounded-[0.9rem] bg-btn text-[#a5a5a5] transition-colors hover:bg-[#252627] hover:text-white disabled:pointer-events-none disabled:text-[#3c3c3c] dt:h-[3.93rem] dt:w-[4rem]}
+  .btn{@apply grid h-[4.4rem] w-[4.4rem] shrink-0 place-items-center rounded-[0.9rem] bg-btn text-soft transition-colors hover:bg-hover hover:text-hi disabled:pointer-events-none disabled:text-off dt:h-[3.93rem] dt:w-[4rem]}
 }
 
 /* Phones and tablets */

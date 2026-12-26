@@ -51,4 +51,4 @@ From [Google Fonts](https://fonts.google.com), under the SIL Open Font License: 
 
 ## Studio character
 
-`assets/images/studio/pose-guide.jpg`, and the small version built into `studio.html`, come from a reference picture. **Its owner is not known.** Get permission or replace it before the site goes public.
+`assets/images/studio/pose-guide.webp`, and the small version built into `studio.html`, come from a reference picture. **Its owner is not known.** Get permission or replace it before the site goes public.
