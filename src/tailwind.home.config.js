@@ -1,0 +1,1 @@
+module.exports={content:['./index.html','./assets/js/home.js'],theme:{extend:{colors:{paper:'#ffffff',ink:'#151613'},fontFamily:{display:['"Funnel Display"','system-ui','sans-serif'],sans:['"Hanken Grotesk"','system-ui','sans-serif']}}}}

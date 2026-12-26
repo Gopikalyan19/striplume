@@ -1,0 +1,16 @@
+{
+  "name": "striplume",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An online photobooth that runs in the browser",
+  "scripts": {
+    "build": "npm run build:home && npm run build:studio",
+    "build:home": "tailwindcss -c src/tailwind.home.config.js -i src/css/home.css -o assets/css/home.css --minify",
+    "build:studio": "tailwindcss -c src/tailwind.studio.config.js -i src/css/studio.css -o assets/css/studio.css --minify",
+    "watch:home": "npm run build:home -- --watch",
+    "watch:studio": "npm run build:studio -- --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

@@ -1,0 +1,60 @@
+/* Paths are relative to assets/css, where the built file goes. */
+@font-face{font-family:'Funnel Display';font-weight:400 600;font-display:block;src:url(../fonts/funnel-display.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:400 800;font-display:block;src:url(../fonts/hanken-grotesk.woff2) format('woff2')}
+@font-face{font-family:'Patrick Hand';font-weight:400;font-display:block;src:url(../fonts/patrick-hand.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:700;font-display:block;src:url(../fonts/courier-prime.woff2) format('woff2')}
+@font-face{font-family:'Bagel Fat One';font-weight:400;font-display:block;src:url(../fonts/bagel-fat-one.woff2) format('woff2')}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base{
+  /* 1rem = 10px on phones. On desktop the interface scales from its 1440x900 design size. */
+  html{font-size:62.5%;color-scheme:dark}
+  @media (min-width:1100px){html{font-size:clamp(8.4px,min(100vw/144,100vh/90),16px)}}
+  :focus-visible{outline:2px solid #8f8dff;outline-offset:2px}
+  select{appearance:none;background:transparent;cursor:pointer}
+  option{background:#1e1f20;color:#f2f2f2}
+  svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  [hidden]{display:none!important}
+}
+@layer components{
+  .logo{@apply flex items-center gap-[0.8rem] font-display font-medium text-white transition-opacity hover:opacity-75}
+  .chip{@apply shrink-0 whitespace-nowrap text-[1.4rem] font-medium text-[#c4c4c4] transition-colors hover:text-white aria-pressed:bg-white aria-pressed:text-black dt:text-[max(1.35rem,12px)]}
+  .ico{@apply h-[1.8rem] w-[1.8rem] shrink-0}
+  .btn{@apply grid h-[4.4rem] w-[4.4rem] shrink-0 place-items-center rounded-[0.9rem] bg-btn text-[#a5a5a5] transition-colors hover:bg-[#252627] hover:text-white disabled:pointer-events-none disabled:text-[#3c3c3c] dt:h-[3.93rem] dt:w-[4rem]}
+}
+
+/* Phones and tablets */
+@media (max-width:1099.98px){
+  html,body{overscroll-behavior:none} /* pulling down must not reload the page and lose photos */
+  button,select,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #guide{top:5.4rem;height:calc(100% - 12.4rem)} /* clear of the message above and the buttons below */
+  /* While a panel is open the picture is only a preview, so it gets the whole space */
+  .picking #actions,.picking #rail{display:none}
+  .picking #status{opacity:0!important}
+  .picking #guide{top:1rem;height:calc(100% - 2rem)}
+  .picking #photo{padding:1rem}
+  .picking #pip{bottom:1rem;height:calc(100% - 2rem);max-height:none}
+}
+@media (max-width:379.98px){#track{height:5.6rem;gap:.5rem}} /* four photos and "View strip" fit side by side */
+/* Phones held sideways: menu on the left, photos on the right */
+@media (max-width:1099.98px) and (max-height:500px) and (orientation:landscape){
+  #app{display:grid;min-height:0;grid-template:auto minmax(0,1fr)/6.6rem minmax(0,1fr);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #tabbar,#bar-box{display:none}
+  #top{grid-area:1/1/2/3;padding:.4rem .8rem .4rem 1rem}
+  #menu{grid-area:2/1;display:flex;flex-direction:column;gap:.2rem;padding:0 .4rem .6rem;border:0}
+  #menu button{flex:1;height:auto;min-height:4rem;gap:.2rem}
+  #right{grid-area:2/2;flex-direction:row;margin:0 .8rem .8rem 0!important}
+  #tray{display:flex;width:8.4rem;flex-direction:column;padding:.8rem}
+  #tray p{justify-content:center;margin-bottom:.6rem}
+  #tray p span:first-child{display:none}
+  #track{height:auto;min-height:0;flex:1;flex-direction:column;overflow:hidden auto}
+  #track>*{width:100%;height:auto}
+  #track>[data-strip]{position:sticky;right:auto;bottom:0;height:4.4rem;margin:auto 0 0}
+  #guide{top:1rem;height:calc(100% - 8.4rem)}
+  #panel{inset:5.2rem calc(.8rem + env(safe-area-inset-right)) .8rem auto;width:52vw;height:auto;border-radius:.9rem}
+  .picking #right{margin-right:calc(52vw + .8rem)!important}
+  .picking #tray{display:none}
+  #pane-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

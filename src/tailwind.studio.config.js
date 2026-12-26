@@ -1,0 +1,1 @@
+module.exports={content:['./studio.html','./assets/js/studio.js'],theme:{extend:{screens:{dt:'1100px'},colors:{page:'#0a0c0b',panel:'#131415',btn:'#1a1b1b',head:'#131313',card:'#1e1f20',row:'#161617',line:'#232425',mute:'#858585',brand:'#4a48f6'},fontFamily:{sans:['"Hanken Grotesk"','system-ui','sans-serif'],display:['"Funnel Display"','system-ui','sans-serif']}}},plugins:[]}
