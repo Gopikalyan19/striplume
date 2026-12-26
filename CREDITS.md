@@ -41,6 +41,10 @@ All home page photos were found through [Openverse](https://openverse.org) and a
 | `strip-love.jpg` | [Couple Love](https://stocksnap.io/photo/couple-love-FGVPERBQAU) | Living Together | CC0 1.0 |
 | `strip-love.jpg` | [Couple Love](https://stocksnap.io/photo/couple-love-XCC7XTLWLO) | Living Together | CC0 1.0 |
 
+## README pictures
+
+The pictures in `docs/images` are screenshots of this site and a strip made with it. They only show photos listed above. The studio pictures use `collage-woman-laughing.jpg`, `collage-four-friends.jpg`, `gallery-smiling-man.jpg` and `gallery-sunglasses.jpg`.
+
 ## Fonts
 
 From [Google Fonts](https://fonts.google.com), under the SIL Open Font License: Funnel Display, Hanken Grotesk, Patrick Hand, Courier Prime and Bagel Fat One.
